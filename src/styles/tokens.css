@@ -1,5 +1,5 @@
 :root {
-  /* Core DORAYAKI Colour System */
+  /* Core DORAYAKI Palette */
   --color-blue: #69B9E8;
   --color-cream: #F8F5ED;
   --color-red: #D94B4B;
@@ -7,32 +7,32 @@
   --color-blue-light: #DCECF4;
   --color-white: #FFFFFF;
 
-  /* Derived Neutrals & Borders (strictly from Navy/Cream/Blue) */
+  /* Derived Hairlines & Ink Tones */
   --color-navy-muted: rgba(38, 59, 80, 0.72);
-  --color-navy-subtle: rgba(38, 59, 80, 0.52);
-  --color-border: rgba(38, 59, 80, 0.14);
-  --color-border-strong: rgba(38, 59, 80, 0.28);
+  --color-navy-subtle: rgba(38, 59, 80, 0.5);
+  --color-border: rgba(38, 59, 80, 0.12);
+  --color-border-strong: rgba(38, 59, 80, 0.24);
   --color-blue-hover: #53A8DC;
-  --color-red-soft: rgba(217, 75, 75, 0.1);
+  --color-red-soft: rgba(217, 75, 75, 0.08);
+  --color-green: #2D7A4D;
 
   /* Typography */
-  --font-display: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Spacing & Layout */
-  --container-max: 1180px;
-  --nav-height: 72px;
+  /* Layout & Spacing */
+  --container-max: 1160px;
+  --nav-height: 70px;
 
-  /* Radii — restrained, stationery-inspired */
+  /* Restrained Radii */
   --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-pill: 999px;
 
-  /* Subtle Tactile Shadows */
-  --shadow-tactile: 0 2px 0 rgba(38, 59, 80, 0.12);
-  --shadow-card: 0 1px 3px rgba(38, 59, 80, 0.06);
-  --shadow-elevated: 0 12px 32px rgba(38, 59, 80, 0.1);
+  /* Minimal Elevation */
+  --shadow-subtle: 0 1px 2px rgba(38, 59, 80, 0.05);
+  --shadow-elevated: 0 16px 40px rgba(38, 59, 80, 0.12);
 }

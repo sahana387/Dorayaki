@@ -1,4 +1,4 @@
-import { MapPin, Clock, Package, ArrowUpRight, Check } from 'lucide-react';
+import { MapPin, Clock, Check } from 'lucide-react';
 import './DonationCard.css';
 
 export function DietaryIndicator({ dietary }) {
@@ -7,35 +7,31 @@ export function DietaryIndicator({ dietary }) {
   const isVegan = normalized === 'vegan';
 
   return (
-    <span className="dietary-badge" title={dietary}>
+    <span className="dietary-mark" title={dietary}>
       <span
-        className={`dietary-badge__box ${
-          isNonVeg ? 'dietary-badge__box--nonveg' : 'dietary-badge__box--veg'
+        className={`dietary-mark__box ${
+          isNonVeg ? 'dietary-mark__box--nonveg' : 'dietary-mark__box--veg'
         }`}
         aria-hidden="true"
       >
-        <span className="dietary-badge__dot" />
+        <span className="dietary-mark__dot" />
       </span>
       <span>{isVegan ? 'Vegan' : isNonVeg ? 'Non-Veg' : 'Veg'}</span>
     </span>
   );
 }
 
-export default function DonationCard({
-  donation,
-  onSelect,
-  onClaim,
-  compact = false,
-}) {
-  const isClaimed = donation.status === 'Claimed';
+export default function DonationCard({ donation, onSelect, onClaim }) {
+  const isClaimed =
+    donation.status === 'Claimed' || donation.status === 'Completed';
   const isUrgent = donation.status === 'Urgent Pickup';
 
   return (
     <article
-      className={`donation-card ${isClaimed ? 'donation-card--claimed' : ''}`}
+      className={`listing-item ${isClaimed ? 'listing-item--claimed' : ''}`}
     >
       <div
-        className="donation-card__media"
+        className="listing-item__media"
         onClick={() => onSelect?.(donation)}
         role="button"
         tabIndex={0}
@@ -49,78 +45,65 @@ export default function DonationCard({
         <img
           src={donation.image}
           alt={donation.name}
-          className="donation-card__img"
+          className="listing-item__img"
           loading="lazy"
         />
-        <span className="donation-card__id">{donation.id}</span>
-        <span
-          className={`donation-card__status ${
-            isUrgent
-              ? 'donation-card__status--urgent'
-              : isClaimed
-              ? 'donation-card__status--claimed'
-              : 'donation-card__status--available'
-          }`}
-        >
-          {donation.status}
-        </span>
       </div>
 
-      <div className="donation-card__body">
-        <div className="donation-card__meta-top">
-          <span className="donation-card__category">{donation.category}</span>
-          <DietaryIndicator dietary={donation.dietary} />
+      <div className="listing-item__body">
+        <div className="listing-item__eyebrow">
+          <span>
+            {donation.category} · <DietaryIndicator dietary={donation.dietary} />
+          </span>
+          <span
+            className={`listing-item__status ${
+              isUrgent
+                ? 'listing-item__status--urgent'
+                : isClaimed
+                ? 'listing-item__status--claimed'
+                : ''
+            }`}
+          >
+            {donation.status}
+          </span>
         </div>
 
         <h3
-          className="donation-card__title"
+          className="listing-item__title"
           onClick={() => onSelect?.(donation)}
         >
           {donation.name}
         </h3>
 
-        {!compact && (
-          <p className="donation-card__desc">{donation.description}</p>
-        )}
-
-        <dl className="donation-card__specs">
-          <div className="donation-card__spec">
-            <dt>
-              <Package size={14} />
-              <span className="sr-only">Quantity</span>
-            </dt>
-            <dd>{donation.quantity}</dd>
-          </div>
-          <div className="donation-card__spec">
-            <dt>
-              <MapPin size={14} />
-              <span className="sr-only">Pickup location</span>
-            </dt>
-            <dd>
-              {donation.donorName} · {donation.location}
-            </dd>
-          </div>
-          <div
-            className={`donation-card__spec ${
-              isUrgent ? 'donation-card__spec--urgent' : ''
+        <div className="listing-item__primary-meta">
+          <span className="listing-item__qty">{donation.quantity}</span>
+          <span className="listing-item__sep" aria-hidden="true">
+            ·
+          </span>
+          <span
+            className={`listing-item__deadline ${
+              isUrgent ? 'listing-item__deadline--urgent' : ''
             }`}
           >
-            <dt>
-              <Clock size={14} />
-              <span className="sr-only">Pickup deadline</span>
-            </dt>
-            <dd>Pickup by {donation.pickupDeadline}</dd>
-          </div>
-        </dl>
+            <Clock size={13} />
+            Collect by {donation.pickupDeadline}
+          </span>
+        </div>
 
-        <div className="donation-card__footer">
+        <div className="listing-item__donor">
+          <MapPin size={13} />
+          <span>
+            {donation.donorName} — {donation.location}
+          </span>
+        </div>
+
+        <div className="listing-item__actions">
           <button
             type="button"
-            className="btn btn--secondary btn--sm"
+            className="listing-item__details-btn"
             onClick={() => onSelect?.(donation)}
           >
             Details
-            <ArrowUpRight size={14} />
           </button>
 
           {onClaim && (

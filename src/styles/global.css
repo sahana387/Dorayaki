@@ -17,7 +17,7 @@ body {
   background-color: var(--color-cream);
   color: var(--color-navy);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 15.5px;
   line-height: 1.6;
 }
 
@@ -39,12 +39,21 @@ textarea {
   color: inherit;
 }
 
-h1, h2, h3, h4, h5 {
+h1, h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 500;
+  line-height: 1.12;
   letter-spacing: -0.02em;
+  color: var(--color-navy);
+}
+
+h3, h4, h5 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   color: var(--color-navy);
 }
 
@@ -52,57 +61,51 @@ p {
   margin: 0;
 }
 
-/* Layout Utilities */
 .container {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 28px;
 }
 
 .section {
-  padding: 72px 0;
+  padding: 84px 0;
 }
 
 .section--bordered {
   border-top: 1px solid var(--color-border);
 }
 
-.section--tint {
-  background-color: var(--color-blue-light);
-}
-
 .section--white {
   background-color: var(--color-white);
 }
 
-/* Editorial Index Tag */
-.index-tag {
+/* Stationery / Editorial Index Marker */
+.kicker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-navy-muted);
+  color: var(--color-navy-subtle);
 }
 
-.index-tag__dot {
-  width: 7px;
-  height: 7px;
+.kicker__dot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background-color: var(--color-blue);
-  border: 1.5px solid var(--color-navy);
   flex-shrink: 0;
 }
 
-.index-tag__dot--red {
+.kicker__dot--red {
   background-color: var(--color-red);
 }
 
-/* Buttons */
+/* Buttons — clean, tactile without heavy SaaS drop shadows */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -111,11 +114,11 @@ p {
   padding: 11px 20px;
   border-radius: var(--radius-pill);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   cursor: pointer;
-  border: 1.5px solid var(--color-navy);
-  transition: background-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+  border: 1px solid var(--color-navy);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease;
   white-space: nowrap;
 }
 
@@ -125,75 +128,66 @@ p {
 
 .btn--primary {
   background-color: var(--color-blue);
+  border-color: var(--color-blue);
   color: var(--color-navy);
-  box-shadow: 0 2px 0 var(--color-navy);
+  font-weight: 600;
 }
 
 .btn--primary:hover {
   background-color: var(--color-blue-hover);
-}
-
-.btn--secondary {
-  background-color: var(--color-white);
-  color: var(--color-navy);
-}
-
-.btn--secondary:hover {
-  background-color: var(--color-blue-light);
+  border-color: var(--color-blue-hover);
 }
 
 .btn--navy {
   background-color: var(--color-navy);
+  border-color: var(--color-navy);
   color: var(--color-white);
 }
 
 .btn--navy:hover {
-  opacity: 0.92;
+  opacity: 0.9;
+}
+
+.btn--secondary {
+  background-color: transparent;
+  border-color: var(--color-border-strong);
+  color: var(--color-navy);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-white);
+  border-color: var(--color-navy);
 }
 
 .btn--ghost {
   background-color: transparent;
   border-color: transparent;
   padding: 8px 12px;
+  color: var(--color-navy-muted);
 }
 
 .btn--ghost:hover {
   background-color: var(--color-blue-light);
+  color: var(--color-navy);
 }
 
 .btn--sm {
-  padding: 8px 14px;
+  padding: 8px 15px;
   font-size: 13px;
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
   transform: none;
 }
 
-/* Focus Accessibility */
 :focus-visible {
   outline: 2px solid var(--color-blue);
   outline-offset: 2px;
 }
 
-/* Demo Notice Banner */
-.demo-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-blue-light);
-  border: 1px solid var(--color-border-strong);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--color-navy);
-}
-
-/* Toast Notification */
+/* Subtle Toast */
 .toast {
   position: fixed;
   bottom: 24px;
@@ -206,9 +200,8 @@ p {
   background-color: var(--color-navy);
   color: var(--color-white);
   border-radius: var(--radius-md);
-  border: 1.5px solid var(--color-navy);
   box-shadow: var(--shadow-elevated);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   max-width: 380px;
   animation: toastSlideUp 180ms ease-out;
@@ -217,7 +210,7 @@ p {
 @keyframes toastSlideUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -225,13 +218,24 @@ p {
   }
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
 @media (max-width: 768px) {
   .container {
-    padding: 0 18px;
+    padding: 0 20px;
   }
 
   .section {
-    padding: 52px 0;
+    padding: 56px 0;
   }
 
   .toast {

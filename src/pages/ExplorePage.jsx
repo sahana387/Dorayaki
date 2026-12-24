@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, RotateCcw, Plus, SlidersHorizontal } from 'lucide-react';
+import { Search, RotateCcw, Plus } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
   FOOD_CATEGORIES,
@@ -51,16 +51,11 @@ export default function ExplorePage() {
         <div className="container">
           <div className="explore-header__top">
             <div>
-              <span className="index-tag">
-                <span className="index-tag__dot index-tag__dot--red" />
-                Food Donation Marketplace · Sample Data
+              <span className="kicker">
+                <span className="kicker__dot kicker__dot--red" />
+                Food Marketplace · Sample Listings
               </span>
-              <h1 className="explore-header__title">Explore surplus donations</h1>
-              <p className="explore-header__subtitle">
-                Browse active food batches from local restaurants, campus
-                canteens, and bakeries. Filter by dietary preference, category,
-                and pickup urgency.
-              </p>
+              <h1 className="explore-header__title">Explore surplus food</h1>
             </div>
 
             <button
@@ -68,83 +63,76 @@ export default function ExplorePage() {
               className="btn btn--primary"
               onClick={() => setIsShareModalOpen(true)}
             >
-              <Plus size={16} />
-              List surplus food
+              <Plus size={15} />
+              Share surplus food
             </button>
           </div>
 
-          {/* Search & Filter Bar */}
-          <div className="filter-panel" aria-label="Filter food donations">
-            <div className="filter-search">
-              <Search size={17} className="filter-search__icon" />
+          <div className="explore-controls">
+            <div className="explore-search">
+              <Search size={16} className="explore-search__icon" />
               <input
                 type="search"
-                placeholder="Search by food, donor kitchen, or neighbourhood..."
+                placeholder="Search dish, kitchen, or neighbourhood..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 aria-label="Search food donations"
               />
             </div>
 
-            <div className="filter-controls">
-              <div className="filter-select-group">
-                <label htmlFor="filter-category">
-                  <SlidersHorizontal size={13} /> Category
-                </label>
-                <select
-                  id="filter-category"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                >
-                  {FOOD_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            <div className="explore-selects">
+              <select
+                aria-label="Filter by dietary preference"
+                value={dietary}
+                onChange={(e) => setDietary(e.target.value)}
+              >
+                {DIETARY_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    Dietary: {opt}
+                  </option>
+                ))}
+              </select>
 
-              <div className="filter-select-group">
-                <label htmlFor="filter-dietary">Dietary</label>
-                <select
-                  id="filter-dietary"
-                  value={dietary}
-                  onChange={(e) => setDietary(e.target.value)}
-                >
-                  {DIETARY_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="filter-select-group">
-                <label htmlFor="filter-availability">Availability</label>
-                <select
-                  id="filter-availability"
-                  value={availability}
-                  onChange={(e) => setAvailability(e.target.value)}
-                >
-                  {AVAILABILITY_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <select
+                aria-label="Filter by availability"
+                value={availability}
+                onChange={(e) => setAvailability(e.target.value)}
+              >
+                {AVAILABILITY_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    Status: {opt}
+                  </option>
+                ))}
+              </select>
 
               {hasActiveFilters && (
                 <button
                   type="button"
-                  className="btn btn--ghost btn--sm filter-reset"
+                  className="btn btn--ghost btn--sm"
                   onClick={resetFilters}
                 >
-                  <RotateCcw size={14} />
+                  <RotateCcw size={13} />
                   Reset
                 </button>
               )}
             </div>
+          </div>
+
+          <div className="category-strip" role="tablist" aria-label="Food categories">
+            {FOOD_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={category === cat}
+                className={`category-tab ${
+                  category === cat ? 'category-tab--active' : ''
+                }`}
+                onClick={() => setCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
         </div>
       </section>
@@ -152,15 +140,14 @@ export default function ExplorePage() {
       <section className="explore-results">
         <div className="container">
           <div className="explore-results__bar">
-            <span className="explore-results__count">
+            <span>
               Showing <strong>{filteredDonations.length}</strong> of{' '}
               {donations.length} demonstration listings
             </span>
-            <span className="demo-pill">Click any card for full pickup specs</span>
           </div>
 
           {filteredDonations.length > 0 ? (
-            <div className="explore-grid">
+            <div className="explore-feed">
               {filteredDonations.map((donation) => (
                 <DonationCard
                   key={donation.id}
@@ -172,18 +159,18 @@ export default function ExplorePage() {
             </div>
           ) : (
             <div className="explore-empty">
-              <h3>No matching food batches found</h3>
+              <h3>No matching food batches</h3>
               <p>
                 Try clearing one of your active filters or searching for another
                 neighbourhood or dish.
               </p>
               <button
                 type="button"
-                className="btn btn--secondary"
+                className="btn btn--secondary btn--sm"
                 onClick={resetFilters}
               >
-                <RotateCcw size={15} />
-                Reset all filters
+                <RotateCcw size={14} />
+                Reset filters
               </button>
             </div>
           )}

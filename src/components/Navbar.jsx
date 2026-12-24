@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Plus, LayoutDashboard, LogOut, User } from 'lucide-react';
+import { Menu, X, Plus, LogOut, ArrowUpRight } from 'lucide-react';
 import BrandMark from './BrandMark';
 import { useApp } from '../context/AppContext';
 import './Navbar.css';
@@ -33,47 +33,29 @@ export default function Navbar() {
           <BrandMark />
         </Link>
 
-        <nav className="navbar__links" aria-label="Primary navigation">
-          <a href="/#how-it-works" className="navbar__link" onClick={handleHowItWorks}>
-            How it works
-          </a>
+        <nav className="navbar__nav" aria-label="Primary navigation">
           <NavLink
             to="/explore"
             className={({ isActive }) =>
               `navbar__link ${isActive ? 'navbar__link--active' : ''}`
             }
           >
-            Explore donations
+            Explore food
           </NavLink>
-          <NavLink
-            to="/about"
-            className={({ isActive }) =>
-              `navbar__link ${isActive ? 'navbar__link--active' : ''}`
-            }
-          >
-            About us
-          </NavLink>
-          <NavLink
-            to="/dashboard"
-            className={({ isActive }) =>
-              `navbar__link ${isActive ? 'navbar__link--active' : ''}`
-            }
-          >
-            Dashboards
-          </NavLink>
-        </nav>
+          <a href="/#how-it-works" className="navbar__link" onClick={handleHowItWorks}>
+            How it works
+          </a>
 
-        <div className="navbar__actions">
+          <span className="navbar__divider" aria-hidden="true" />
+
           {user ? (
-            <div className="navbar__user-pill">
-              <Link to="/dashboard" className="navbar__user-link">
-                <User size={14} />
-                <span>{user.name}</span>
-                <span className="navbar__role-badge">{user.role}</span>
+            <div className="navbar__user">
+              <Link to="/dashboard" className="navbar__link navbar__link--active">
+                {user.name} · {user.role}
               </Link>
               <button
                 type="button"
-                className="navbar__signout-btn"
+                className="navbar__signout"
                 onClick={signOut}
                 title="Sign out"
                 aria-label="Sign out"
@@ -82,19 +64,20 @@ export default function Navbar() {
               </button>
             </div>
           ) : (
-            <Link to="/auth" className="btn btn--ghost btn--sm">
+            <Link to="/auth" className="navbar__link">
               Sign in
             </Link>
           )}
+
           <button
             type="button"
             className="btn btn--primary btn--sm"
             onClick={handleShareClick}
           >
-            <Plus size={15} strokeWidth={2.4} />
+            <Plus size={14} strokeWidth={2.2} />
             Share food
           </button>
-        </div>
+        </nav>
 
         <button
           type="button"
@@ -103,44 +86,39 @@ export default function Navbar() {
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
         >
-          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="navbar__mobile-drawer">
+        <div className="navbar__mobile-sheet">
           <div className="container navbar__mobile-inner">
-            <a
-              href="/#how-it-works"
-              className="navbar__mobile-link"
-              onClick={handleHowItWorks}
-            >
-              How it works
-            </a>
             <NavLink
               to="/explore"
               className="navbar__mobile-link"
               onClick={() => setMobileOpen(false)}
             >
-              Explore donations
+              <span>Explore food</span>
+              <ArrowUpRight size={16} />
             </NavLink>
-            <NavLink
-              to="/about"
+            <a
+              href="/#how-it-works"
               className="navbar__mobile-link"
-              onClick={() => setMobileOpen(false)}
+              onClick={handleHowItWorks}
             >
-              About us
-            </NavLink>
+              <span>How it works</span>
+              <ArrowUpRight size={16} />
+            </a>
             <NavLink
               to="/dashboard"
               className="navbar__mobile-link"
               onClick={() => setMobileOpen(false)}
             >
-              <LayoutDashboard size={16} />
-              Role Dashboards
+              <span>Role dashboards</span>
+              <ArrowUpRight size={16} />
             </NavLink>
 
-            <div className="navbar__mobile-actions">
+            <div className="navbar__mobile-footer">
               {user ? (
                 <button
                   type="button"
@@ -166,7 +144,7 @@ export default function Navbar() {
                 className="btn btn--primary"
                 onClick={handleShareClick}
               >
-                <Plus size={16} />
+                <Plus size={15} />
                 Share food
               </button>
             </div>

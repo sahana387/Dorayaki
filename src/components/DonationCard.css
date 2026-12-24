@@ -1,214 +1,192 @@
-.donation-card {
-  display: flex;
-  flex-direction: column;
+.listing-item {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 22px;
+  padding: 20px;
   background-color: var(--color-white);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  overflow: hidden;
-  transition: border-color 150ms ease, transform 150ms ease;
+  transition: border-color 150ms ease;
 }
 
-.donation-card:hover {
+.listing-item:hover {
   border-color: var(--color-navy);
 }
 
-.donation-card--claimed {
-  opacity: 0.84;
+.listing-item--claimed {
+  opacity: 0.78;
+  background-color: rgba(255, 255, 255, 0.7);
 }
 
-.donation-card__media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  background-color: var(--color-blue-light);
+.listing-item__media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
   overflow: hidden;
+  background-color: var(--color-blue-light);
+  border: 1px solid var(--color-border);
   cursor: pointer;
-  border-bottom: 1px solid var(--color-border);
 }
 
-.donation-card__img {
+.listing-item__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 250ms ease;
+  transition: transform 260ms ease;
 }
 
-.donation-card:hover .donation-card__img {
+.listing-item:hover .listing-item__img {
   transform: scale(1.03);
 }
 
-.donation-card__id {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 3px 8px;
-  border-radius: var(--radius-xs);
-  background-color: var(--color-cream);
-  border: 1px solid var(--color-navy);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--color-navy);
-}
-
-.donation-card__status {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  font-size: 11px;
-  font-weight: 600;
-  border: 1px solid var(--color-navy);
-}
-
-.donation-card__status--available {
-  background-color: var(--color-blue-light);
-  color: var(--color-navy);
-}
-
-.donation-card__status--urgent {
-  background-color: var(--color-red);
-  color: var(--color-white);
-  border-color: var(--color-red);
-}
-
-.donation-card__status--claimed {
-  background-color: var(--color-cream);
-  color: var(--color-navy-subtle);
-  border-color: var(--color-border-strong);
-}
-
-.donation-card__body {
+.listing-item__body {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  padding: 18px 20px 20px;
-  gap: 12px;
-}
-
-.donation-card__meta-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 8px;
 }
 
-.donation-card__category {
+.listing-item__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   font-family: var(--font-mono);
   font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--color-navy-subtle);
 }
 
-.dietary-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 500;
+.listing-item__status {
   color: var(--color-navy);
+  font-weight: 500;
 }
 
-.dietary-badge__box {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  border: 1.5px solid #2D7A4D;
+.listing-item__status--urgent {
+  color: var(--color-red);
+  font-weight: 600;
+}
+
+.listing-item__status--claimed {
+  color: var(--color-navy-subtle);
+}
+
+.dietary-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-transform: none;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--color-navy-muted);
+}
+
+.dietary-mark__box {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1.3px solid var(--color-green);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.dietary-badge__box .dietary-badge__dot {
-  width: 6px;
-  height: 6px;
+.dietary-mark__box .dietary-mark__dot {
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background-color: #2D7A4D;
+  background-color: var(--color-green);
 }
 
-.dietary-badge__box--nonveg {
+.dietary-mark__box--nonveg {
   border-color: var(--color-red);
 }
 
-.dietary-badge__box--nonveg .dietary-badge__dot {
+.dietary-mark__box--nonveg .dietary-mark__dot {
   background-color: var(--color-red);
 }
 
-.donation-card__title {
-  font-size: 18px;
+.listing-item__title {
+  font-size: 19px;
   font-weight: 600;
-  line-height: 1.25;
   cursor: pointer;
 }
 
-.donation-card__title:hover {
+.listing-item__title:hover {
   color: var(--color-blue-hover);
 }
 
-.donation-card__desc {
-  font-size: 14px;
-  color: var(--color-navy-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.donation-card__specs {
-  margin: 4px 0 0;
-  padding-top: 12px;
-  border-top: 1px dashed var(--color-border-strong);
+.listing-item__primary-meta {
   display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.donation-card__spec {
-  display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 14px;
+}
+
+.listing-item__qty {
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.listing-item__sep {
+  color: var(--color-navy-subtle);
+}
+
+.listing-item__deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--color-navy-muted);
 }
 
-.donation-card__spec dt {
+.listing-item__deadline--urgent {
+  color: var(--color-red);
+  font-weight: 600;
+}
+
+.listing-item__donor {
   display: flex;
   align-items: center;
-  margin-top: 2px;
-  color: var(--color-navy-subtle);
-  flex-shrink: 0;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--color-navy-muted);
 }
 
-.donation-card__spec dd {
-  margin: 0;
+.listing-item__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
 }
 
-.donation-card__spec--urgent {
-  color: var(--color-red);
+.listing-item__details-btn {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-size: 13.5px;
   font-weight: 500;
+  color: var(--color-navy-muted);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
 }
 
-.donation-card__spec--urgent dt {
-  color: var(--color-red);
+.listing-item__details-btn:hover {
+  color: var(--color-navy);
+  border-bottom-color: var(--color-navy);
 }
 
-.donation-card__footer {
-  margin-top: auto;
-  padding-top: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
+@media (max-width: 640px) {
+  .listing-item {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
+  .listing-item__media {
+    aspect-ratio: 16 / 10;
+  }
 }

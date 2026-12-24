@@ -7,21 +7,19 @@ export default function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="footer__grid">
-          <div className="footer__brand-col">
+          <div className="footer__brand">
             <BrandMark showTagline />
             <p className="footer__summary">
-              A community food redistribution platform connecting restaurants,
-              campus canteens, and event kitchens with verified local NGOs and
-              volunteer couriers.
+              Connecting restaurants, campus canteens, and event kitchens with
+              verified local NGOs and volunteer couriers.
             </p>
-            <span className="demo-pill">Frontend Foundation · Demo Data</span>
           </div>
 
           <div className="footer__col">
             <h3 className="footer__heading">Platform</h3>
             <ul className="footer__list">
               <li>
-                <Link to="/explore">Explore donations</Link>
+                <Link to="/explore">Explore food</Link>
               </li>
               <li>
                 <Link to="/dashboard">Role dashboards</Link>
@@ -49,9 +47,9 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <span>© {new Date().getFullYear()} DORAYAKI. Good food finds a way.</span>
+          <span>DORAYAKI · Good food finds a way.</span>
           <span className="footer__note">
-            All listings and impact figures shown are demonstration data.
+            Demonstration dataset · Frontend foundation
           </span>
         </div>
       </div>

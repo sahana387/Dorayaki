@@ -1,39 +1,29 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  Plus,
-  Search,
-  Utensils,
-  Building2,
-  Truck,
-  CheckCircle2,
-} from 'lucide-react';
+import { ArrowRight, Plus, Clock, MapPin } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { IMPACT_STATS } from '../data/donations';
-import HeroPortalVisual from '../components/HeroPortalVisual';
-import DonationCard from '../components/DonationCard';
 import DonationDetailModal from '../components/DonationDetailModal';
 import './LandingPage.css';
 
 const STEPS = [
   {
     num: '01',
-    icon: Utensils,
-    title: 'Post surplus in two minutes',
-    text: 'Restaurants, campus canteens, and event kitchens log extra trays, safe pickup deadlines, and dietary notes.',
+    title: 'Log surplus in two minutes',
+    detail: 'For restaurants, canteens & events',
+    text: 'Post extra trays, serving counts, dietary notes, and a safe collection deadline before service ends.',
   },
   {
     num: '02',
-    icon: Building2,
-    title: 'Verified NGOs reserve nearby',
-    text: 'Local community kitchens and shelters browse live batches and claim what matches their evening meal capacity.',
+    title: 'Verified NGOs claim nearby',
+    detail: 'For community kitchens & shelters',
+    text: 'Local organisations see real-time batches within a few kilometres and reserve what fits their evening meal.',
   },
   {
     num: '03',
-    icon: Truck,
     title: 'Tracked handoff to the table',
-    text: 'Volunteer couriers or NGO vans collect the sealed batch and confirm delivery before food loses freshness.',
+    detail: 'For volunteer couriers & NGO vans',
+    text: 'A nearby courier collects the sealed batch and confirms delivery while the food is still fresh.',
   },
 ];
 
@@ -41,17 +31,18 @@ export default function LandingPage() {
   const { donations, claimDonation, setIsShareModalOpen } = useApp();
   const [selectedDonation, setSelectedDonation] = useState(null);
 
-  const previewDonations = donations.slice(0, 3);
+  const featured = donations[0];
+  const secondary = donations.slice(1, 3);
 
   return (
     <div className="landing">
-      {/* HERO */}
+      {/* HERO — Asymmetric Japanese Editorial Composition */}
       <section className="hero">
         <div className="container hero__grid">
           <div className="hero__content">
-            <span className="index-tag">
-              <span className="index-tag__dot index-tag__dot--red" />
-              Community Food Redistribution · Good food finds a way
+            <span className="kicker">
+              <span className="kicker__dot kicker__dot--red" />
+              Good food finds a way
             </span>
 
             <h1 className="hero__title">
@@ -60,8 +51,8 @@ export default function LandingPage() {
 
             <p className="hero__subtitle">
               Every day, good food goes uneaten while someone nearby could use a
-              meal. Dorayaki brings food donors and community organisations
-              together to change that.
+              meal. Dorayaki connects kitchens with community organisations to
+              bridge that last mile.
             </p>
 
             <div className="hero__actions">
@@ -70,200 +61,262 @@ export default function LandingPage() {
                 className="btn btn--primary"
                 onClick={() => setIsShareModalOpen(true)}
               >
-                <Plus size={16} strokeWidth={2.4} />
+                <Plus size={15} strokeWidth={2.2} />
                 Share surplus food
               </button>
               <Link to="/explore" className="btn btn--secondary">
-                <Search size={16} />
                 Find available food
+                <ArrowRight size={15} />
               </Link>
-            </div>
-
-            <div className="hero__footnote">
-              <CheckCircle2 size={15} />
-              <span>
-                Built for restaurants, college canteens, event organisers, and
-                verified NGOs.
-              </span>
             </div>
           </div>
 
-          <div className="hero__visual">
-            <HeroPortalVisual />
+          <div className="hero__composition">
+            <div className="hero__paper-back" aria-hidden="true" />
+            <figure className="hero__photo-frame">
+              <img
+                src="/images/food-bento.jpg"
+                alt="Freshly packed bento meal boxes prepared for community redistribution"
+                className="hero__photo"
+              />
+            </figure>
+
+            {/* Subtle 4D-pocket stationery dispatch ticket */}
+            {featured && (
+              <button
+                type="button"
+                className="dispatch-slip"
+                onClick={() => setSelectedDonation(featured)}
+              >
+                <div className="dispatch-slip__notch" aria-hidden="true" />
+                <div className="dispatch-slip__top">
+                  <span className="dispatch-slip__code">
+                    <span className="kicker__dot kicker__dot--red" />
+                    ACTIVE DISPATCH · {featured.id}
+                  </span>
+                  <span className="dispatch-slip__qty">{featured.quantity}</span>
+                </div>
+                <div className="dispatch-slip__title">{featured.name}</div>
+                <div className="dispatch-slip__meta">
+                  <span>{featured.donorName}</span>
+                  <span>Pickup by {featured.pickupDeadline}</span>
+                </div>
+              </button>
+            )}
           </div>
         </div>
       </section>
 
-      {/* PROBLEM EXPLANATION — Editorial asymmetric layout */}
+      {/* THE PROBLEM — Editorial Typographic Split */}
       <section className="section section--white section--bordered">
         <div className="container problem__grid">
           <div className="problem__lead">
-            <span className="index-tag">
-              <span className="index-tag__dot" />
-              The Coordination Gap
+            <span className="kicker">
+              <span className="kicker__dot" />
+              Why surplus goes uncollected
             </span>
-            <h2 className="section-heading">
+            <h2 className="editorial-heading">
               Surplus food rarely fails on generosity. It fails on timing.
             </h2>
-            <p className="problem__copy">
-              Kitchens finish lunch service or campus events with untouched,
-              wholesome trays—yet lack a fast, trustworthy way to reach nearby
-              shelters before the safe serving window closes.
-            </p>
           </div>
 
-          <div className="problem__list">
-            <div className="problem__item">
-              <span className="problem__num">A</span>
-              <div>
-                <h3>Short safety windows</h3>
-                <p>
-                  Cooked meals need collection within 60–120 minutes, leaving
-                  little room for back-and-forth phone calls.
-                </p>
-              </div>
+          <div className="problem__rows">
+            <div className="problem__row">
+              <span className="problem__label">01 / Window</span>
+              <p>
+                Cooked meals stay safe for 60 to 120 minutes after service—too
+                short for ad-hoc phone calls and spreadsheets.
+              </p>
             </div>
-            <div className="problem__item">
-              <span className="problem__num">B</span>
-              <div>
-                <h3>Unclear batch details</h3>
-                <p>
-                  NGOs need to know serving counts, veg/non-veg status, and
-                  packaging before sending a vehicle.
-                </p>
-              </div>
+            <div className="problem__row">
+              <span className="problem__label">02 / Clarity</span>
+              <p>
+                Shelters need exact serving counts, dietary marks, and packaging
+                details before sending a vehicle across town.
+              </p>
             </div>
-            <div className="problem__item">
-              <span className="problem__num">C</span>
-              <div>
-                <h3>Disconnected last mile</h3>
-                <p>
-                  Even when donor and shelter agree, someone nearby still needs
-                  to bridge the two-kilometre ride.
-                </p>
-              </div>
+            <div className="problem__row">
+              <span className="problem__label">03 / Last mile</span>
+              <p>
+                Even when a donor and NGO agree, a nearby volunteer courier is
+                often all that is missing to complete the handoff.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* HOW IT WORKS IN 3 STEPS */}
+      {/* HOW IT WORKS — Japanese Stationery Ledger */}
       <section id="how-it-works" className="section section--bordered">
         <div className="container">
-          <div className="section-header">
-            <span className="index-tag">
-              <span className="index-tag__dot" />
+          <div className="ledger-header">
+            <span className="kicker">
+              <span className="kicker__dot" />
               How Dorayaki Works
             </span>
-            <h2 className="section-heading">
+            <h2 className="editorial-heading">
               Three quiet steps from kitchen counter to community table.
             </h2>
           </div>
 
-          <div className="steps__grid">
-            {STEPS.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div key={step.num} className="step-item">
-                  <div className="step-item__top">
-                    <span className="step-item__num">{step.num}</span>
-                    <span className="step-item__icon">
-                      <Icon size={18} strokeWidth={1.9} />
-                    </span>
-                  </div>
-                  <h3 className="step-item__title">{step.title}</h3>
-                  <p className="step-item__text">{step.text}</p>
+          <div className="ledger">
+            {STEPS.map((step) => (
+              <div key={step.num} className="ledger__row">
+                <span className="ledger__num">{step.num}</span>
+                <div className="ledger__title-col">
+                  <h3>{step.title}</h3>
+                  <span className="ledger__detail">{step.detail}</span>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* PREVIEW OF AVAILABLE DONATIONS */}
-      <section className="section section--white section--bordered">
-        <div className="container">
-          <div className="section-header section-header--split">
-            <div>
-              <span className="index-tag">
-                <span className="index-tag__dot index-tag__dot--red" />
-                Live Dispatch Board · Sample Listings
-              </span>
-              <h2 className="section-heading">
-                Available food nearby right now
-              </h2>
-            </div>
-
-            <Link to="/explore" className="btn btn--secondary">
-              Explore all donations
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="donations-preview__grid">
-            {previewDonations.map((item) => (
-              <DonationCard
-                key={item.id}
-                donation={item}
-                onSelect={setSelectedDonation}
-                onClaim={claimDonation}
-                compact
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* IMPACT STATISTICS (Clearly labelled sample/demo data) */}
-      <section className="section section--tint section--bordered">
-        <div className="container">
-          <div className="impact__header">
-            <div>
-              <span className="index-tag">
-                <span className="index-tag__dot" />
-                Community Snapshot
-              </span>
-              <h2 className="section-heading">What steady redistribution looks like</h2>
-            </div>
-            <span className="demo-pill">Sample / Demonstration Data</span>
-          </div>
-
-          <div className="impact__grid">
-            {IMPACT_STATS.map((stat) => (
-              <div key={stat.id} className="impact__cell">
-                <span className="impact__value">{stat.value}</span>
-                <span className="impact__label">{stat.label}</span>
+                <p className="ledger__text">{step.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* PARTNER INVITATION */}
-      <section id="partners" className="section section--bordered">
+      {/* LIVE SURPLUS PREVIEW — Asymmetric Featured + List */}
+      <section className="section section--white section--bordered">
         <div className="container">
-          <div className="partner-banner">
-            <div className="partner-banner__content">
-              <span className="index-tag">
-                <span className="index-tag__dot" />
-                Join the Network
+          <div className="preview-header">
+            <div>
+              <span className="kicker">
+                <span className="kicker__dot kicker__dot--red" />
+                Live Dispatch Board · Sample Listings
               </span>
-              <h2 className="section-heading">
-                Run a kitchen, campus canteen, or food recovery NGO?
-              </h2>
-              <p className="partner-banner__text">
-                Start with a role preview account to see how listing surplus,
-                claiming batches, and coordinating local pickups work in
-                practice.
-              </p>
+              <h2 className="editorial-heading">Available food nearby</h2>
+            </div>
+            <Link to="/explore" className="preview-header__link">
+              View all {donations.length} listings
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="preview-asymmetric">
+            {featured && (
+              <article
+                className="featured-listing"
+                onClick={() => setSelectedDonation(featured)}
+              >
+                <div className="featured-listing__media">
+                  <img src={featured.image} alt={featured.name} />
+                </div>
+                <div className="featured-listing__body">
+                  <div className="featured-listing__top">
+                    <span className="featured-listing__cat">
+                      {featured.category} · {featured.dietary}
+                    </span>
+                    <span className="featured-listing__status">
+                      {featured.status}
+                    </span>
+                  </div>
+                  <h3>{featured.name}</h3>
+                  <p className="featured-listing__desc">{featured.description}</p>
+                  <div className="featured-listing__meta">
+                    <span>
+                      <strong>{featured.quantity}</strong> · {featured.donorName}
+                    </span>
+                    <span>
+                      <MapPin size={13} /> {featured.location}
+                    </span>
+                    <span className={featured.urgent ? 'text-urgent' : ''}>
+                      <Clock size={13} /> Collect by {featured.pickupDeadline}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            )}
+
+            <div className="secondary-listings">
+              {secondary.map((item) => (
+                <article
+                  key={item.id}
+                  className="compact-listing"
+                  onClick={() => setSelectedDonation(item)}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="compact-listing__thumb"
+                  />
+                  <div className="compact-listing__info">
+                    <div className="compact-listing__top">
+                      <span className="compact-listing__cat">
+                        {item.category}
+                      </span>
+                      <span
+                        className={`compact-listing__deadline ${
+                          item.urgent ? 'text-urgent' : ''
+                        }`}
+                      >
+                        {item.pickupDeadline}
+                      </span>
+                    </div>
+                    <h3>{item.name}</h3>
+                    <p className="compact-listing__sub">
+                      {item.quantity} · {item.donorName}
+                    </p>
+                    <span className="compact-listing__loc">
+                      {item.location} ({item.distance})
+                    </span>
+                  </div>
+                </article>
+              ))}
+
+              <div className="secondary-listings__cta">
+                <p>
+                  Looking for a specific dietary preference or pickup window?
+                </p>
+                <Link to="/explore" className="btn btn--secondary btn--sm">
+                  Open full marketplace
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* IMPACT + PARTNER ANCHOR */}
+      <section id="partners" className="section section--bordered">
+        <div className="container anchor-grid">
+          <div className="anchor-stats">
+            <div className="anchor-stats__top">
+              <span className="kicker">
+                <span className="kicker__dot" />
+                Community Snapshot
+              </span>
+              <span className="anchor-stats__note">Sample / Demo Data</span>
             </div>
 
-            <div className="partner-banner__actions">
-              <Link to="/auth?mode=register&role=donor" className="btn btn--primary">
-                Register as Food Donor
+            <div className="anchor-stats__grid">
+              {IMPACT_STATS.map((stat) => (
+                <div key={stat.id} className="anchor-stat">
+                  <span className="anchor-stat__val">{stat.value}</span>
+                  <span className="anchor-stat__lbl">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="anchor-partner">
+            <span className="kicker">
+              <span className="kicker__dot kicker__dot--red" />
+              Join the Network
+            </span>
+            <h2 className="editorial-heading">
+              Partner with Dorayaki in your neighbourhood.
+            </h2>
+            <p className="anchor-partner__copy">
+              Whether you manage a campus canteen, bakery, restaurant kitchen,
+              or verified food recovery NGO, you can preview the full workflow
+              right now.
+            </p>
+            <div className="anchor-partner__actions">
+              <Link to="/auth?mode=register&role=donor" className="btn btn--navy">
+                Register as Donor
               </Link>
               <Link to="/auth?mode=register&role=ngo" className="btn btn--secondary">
-                Join as Verified NGO
+                Join as NGO
               </Link>
             </div>
           </div>

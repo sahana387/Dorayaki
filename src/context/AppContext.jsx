@@ -8,7 +8,7 @@ export function AppProvider({ children }) {
   const [donations, setDonations] = useState(INITIAL_DONATIONS);
   const [ngoClaims, setNgoClaims] = useState(INITIAL_NGO_CLAIMS);
   const [volunteerTasks, setVolunteerTasks] = useState(INITIAL_VOLUNTEER_TASKS);
-  const [user, setUser] = useState(null); // { name, email, organisation, role: 'donor' | 'ngo' | 'volunteer' }
+  const [user, setUser] = useState(null);
   const [previewRole, setPreviewRole] = useState('donor');
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [toast, setToast] = useState(null);
@@ -37,7 +37,7 @@ export function AppProvider({ children }) {
   const claimDonation = useCallback(
     (donationId, claimerName) => {
       const target = donations.find((d) => d.id === donationId);
-      if (!target || target.status === 'Claimed') return;
+      if (!target || target.status === 'Claimed' || target.status === 'Completed') return;
 
       setDonations((prev) =>
         prev.map((d) =>
@@ -46,19 +46,20 @@ export function AppProvider({ children }) {
       );
 
       const newClaim = {
-        id: `CLM-${Math.floor(200 + Math.random() * 800)}`,
+        id: `CLM-${Math.floor(210 + Math.random() * 780)}`,
         donationId: target.id,
         foodName: target.name,
         donorName: target.donorName,
+        location: target.location,
         quantity: target.quantity,
         pickupWindow: target.pickupDeadline,
         volunteer: 'Pending volunteer match',
-        status: 'Reserved',
-        claimedBy: claimerName || user?.organisation || 'Asha Community Kitchen (Demo NGO)',
+        status: 'Approved · Awaiting Pickup',
+        claimedBy: claimerName || user?.organisation || 'Asha Community Kitchen',
       };
 
       setNgoClaims((prev) => [newClaim, ...prev]);
-      showToast(`Reserved "${target.name}" for pickup.`);
+      showToast(`Claimed "${target.name}" for pickup.`);
     },
     [donations, user, showToast]
   );
@@ -87,22 +88,49 @@ export function AppProvider({ children }) {
       };
 
       setDonations((prev) => [entry, ...prev]);
-      showToast(`Listed "${entry.name}" (${entry.id}) in Explore Donations.`);
+      showToast(`Published "${entry.name}" (${entry.id}).`);
       return entry;
     },
     [user, showToast]
   );
 
   const toggleDonationStatus = useCallback(
-    (donationId) => {
+    (donationId, explicitStatus) => {
       setDonations((prev) =>
         prev.map((d) => {
           if (d.id !== donationId) return d;
-          const nextStatus = d.status === 'Claimed' ? 'Available Now' : 'Claimed';
+          const nextStatus =
+            explicitStatus ||
+            (d.status === 'Claimed' || d.status === 'Completed'
+              ? 'Available Now'
+              : 'Completed');
           return { ...d, status: nextStatus };
         })
       );
-      showToast('Updated listing status.');
+      showToast('Updated donation listing status.');
+    },
+    [showToast]
+  );
+
+  const resolveClaim = useCallback(
+    (claimId, decision) => {
+      setNgoClaims((prev) =>
+        prev.map((c) => {
+          if (c.id !== claimId) return c;
+          return {
+            ...c,
+            status:
+              decision === 'approve'
+                ? 'Approved · Awaiting Pickup'
+                : 'Declined',
+          };
+        })
+      );
+      showToast(
+        decision === 'approve'
+          ? `Approved claim ${claimId} for pickup.`
+          : `Declined claim ${claimId}.`
+      );
     },
     [showToast]
   );
@@ -112,7 +140,7 @@ export function AppProvider({ children }) {
       setVolunteerTasks((prev) =>
         prev.map((t) => (t.id === taskId ? { ...t, status: nextStatus } : t))
       );
-      showToast(`Pickup task ${taskId} marked as ${nextStatus}.`);
+      showToast(`Pickup ${taskId} updated to ${nextStatus}.`);
     },
     [showToast]
   );
@@ -135,6 +163,7 @@ export function AppProvider({ children }) {
         claimDonation,
         addDonation,
         toggleDonationStatus,
+        resolveClaim,
         updateTaskStatus,
       }}
     >
