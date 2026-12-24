@@ -1,0 +1,38 @@
+:root {
+  /* Core DORAYAKI Colour System */
+  --color-blue: #69B9E8;
+  --color-cream: #F8F5ED;
+  --color-red: #D94B4B;
+  --color-navy: #263B50;
+  --color-blue-light: #DCECF4;
+  --color-white: #FFFFFF;
+
+  /* Derived Neutrals & Borders (strictly from Navy/Cream/Blue) */
+  --color-navy-muted: rgba(38, 59, 80, 0.72);
+  --color-navy-subtle: rgba(38, 59, 80, 0.52);
+  --color-border: rgba(38, 59, 80, 0.14);
+  --color-border-strong: rgba(38, 59, 80, 0.28);
+  --color-blue-hover: #53A8DC;
+  --color-red-soft: rgba(217, 75, 75, 0.1);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1180px;
+  --nav-height: 72px;
+
+  /* Radii — restrained, stationery-inspired */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Subtle Tactile Shadows */
+  --shadow-tactile: 0 2px 0 rgba(38, 59, 80, 0.12);
+  --shadow-card: 0 1px 3px rgba(38, 59, 80, 0.06);
+  --shadow-elevated: 0 12px 32px rgba(38, 59, 80, 0.1);
+}
